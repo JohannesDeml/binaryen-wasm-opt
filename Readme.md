@@ -25,7 +25,7 @@ This docker action allows usage of [binaryen's](https://github.com/WebAssembly/b
 * `file` [Required] input name, supports Unix shell like patterns. By default, only the first match is optimized.
 * `optimize_all` [Optional] Optimize all files matching the pattern, defaults to false.
 * `output` [Optional] output name, defaults to the original file path. This is very useful if you pass a glob as `file`.
-* `binaryen_version` [Optional] binaryen version used, defaults to `122` ([All Versions](https://github.com/WebAssembly/binaryen/releases)).
+* `binaryen_version` [Optional] binaryen version used, defaults to the version pinned in [action.yml](action.yml), which is kept up to date with new binaryen releases ([All Versions](https://github.com/WebAssembly/binaryen/releases)).
 * `options` [Optional] options passed to wasm-opt, defaults to `-Os`. See also [wasm-opt options](https://github.com/WebAssembly/binaryen/blob/main/src/tools/optimization-options.h)
 
 The input parameters are passed to `wasm-opt` like so: `<input> -o <output> <options>`.

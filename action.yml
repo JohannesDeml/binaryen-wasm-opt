@@ -18,8 +18,9 @@ inputs:
     description: 'Additional options to pass to wasm-opt'
     required: false
   binaryen_version:
-    description: 'The minor version of binaryen to use (e.g. 122)'
+    description: 'The version of binaryen to use (e.g. 122)'
     required: false
+    # Bumped automatically by Renovate (see renovate.json)
     default: '122'
 
 runs:

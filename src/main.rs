@@ -52,11 +52,11 @@ fn main() -> Result<(), io::Error> {
 
     args.reverse();
 
-    // Get binaryen version
+    // Get binaryen version (the default lives in action.yml)
     let binaryen_version = args
         .get(0)
         .and_then(|arg| arg.clone())
-        .unwrap_or_else(|| "122".to_string());
+        .expect("binaryen_version must be set (action.yml provides a default)");
 
     if !std::path::Path::new("/binaryen/bin/wasm-opt").exists() {
         download_binaryen(&binaryen_version)?;
