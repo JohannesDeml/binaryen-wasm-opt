@@ -18,9 +18,10 @@ inputs:
     description: 'Additional options to pass to wasm-opt'
     required: false
   binaryen_version:
-    description: 'The minor version of binaryen to use (e.g. 122)'
+    description: 'The version of binaryen to use (e.g. 133)'
     required: false
-    default: '122'
+    # Bumped automatically by Renovate (see renovate.json)
+    default: '133'
 
 runs:
   using: 'docker'
