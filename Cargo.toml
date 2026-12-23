@@ -1,5 +1,4 @@
 [package]
-protocol = "sparse"
 name = "binaryen-wasm-opt"
 description = "Slim wrapper around wasm-opt"
 version = "0.1.0"
