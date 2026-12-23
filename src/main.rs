@@ -13,7 +13,7 @@ fn download_binaryen(version: &str) -> Result<(), io::Error> {
 
     let response = ureq::get(&download_url)
         .call()
-        .map_err(|e| io::Error::new(io::ErrorKind::Other, e.to_string()))?;
+        .map_err(|e| io::Error::other(e.to_string()))?;
 
     let mut reader = response.into_reader();
     let decoder = flate2::read::GzDecoder::new(&mut reader);
@@ -54,7 +54,7 @@ fn main() -> Result<(), io::Error> {
 
     // Get binaryen version (the default lives in action.yml)
     let binaryen_version = args
-        .get(0)
+        .first()
         .and_then(|arg| arg.clone())
         .expect("binaryen_version must be set (action.yml provides a default)");
 
@@ -107,10 +107,10 @@ fn main() -> Result<(), io::Error> {
 
         // Check if the command was successful
         if !cmd_output.status.success() {
-            return Err(io::Error::new(
-                io::ErrorKind::Other,
-                format!("wasm-opt failed with status: {}", cmd_output.status),
-            ));
+            return Err(io::Error::other(format!(
+                "wasm-opt failed with status: {}",
+                cmd_output.status
+            )));
         }
 
         // Log output file size and reduction percentage
